@@ -1,0 +1,392 @@
+/*
+Theme Name: Beispielseite
+Description: Ein responsives Beispiel-Theme mit Startseite, Beitragsübersicht, Über-uns- und Kontaktseite.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: beispielseite
+*/
+
+:root {
+	--color-bg: #f7f8fc;
+	--color-surface: #ffffff;
+	--color-text: #1f2937;
+	--color-muted: #5b6472;
+	--color-accent: #2457d6;
+	--color-accent-dark: #173f9e;
+	--color-navy: #172554;
+	--color-border: #dfe4ee;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	line-height: 1.6;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: var(--color-accent);
+}
+
+a:hover {
+	color: var(--color-accent-dark);
+}
+
+a:focus-visible,
+button:focus-visible {
+	outline: 3px solid #f59e0b;
+	outline-offset: 3px;
+}
+
+.container {
+	width: min(1120px, calc(100% - 2rem));
+	margin-inline: auto;
+}
+
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute !important;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+.skip-link:focus {
+	z-index: 100;
+	clip: auto !important;
+	clip-path: none;
+	height: auto;
+	margin: 0;
+	overflow: visible;
+	width: auto;
+	padding: 0.75rem 1rem;
+	background: var(--color-surface);
+	color: var(--color-accent-dark);
+}
+
+.site-header {
+	background: var(--color-surface);
+	border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding-block: 1.25rem;
+}
+
+.site-title {
+	color: var(--color-text);
+	font-size: 1.35rem;
+	font-weight: 800;
+	text-decoration: none;
+}
+
+.site-description {
+	margin: 0.15rem 0 0;
+	color: var(--color-muted);
+	font-size: 0.9rem;
+}
+
+.custom-logo {
+	max-width: 180px;
+}
+
+.primary-menu {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 1.25rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.primary-menu a {
+	display: block;
+	padding: 0.35rem 0;
+	color: var(--color-text);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.primary-menu a:hover {
+	color: var(--color-accent);
+}
+
+.hero {
+	padding: clamp(4rem, 10vw, 7rem) 0;
+	background: linear-gradient(135deg, var(--color-navy), var(--color-accent));
+	color: #ffffff;
+}
+
+.hero-inner {
+	max-width: 800px;
+}
+
+.eyebrow {
+	margin: 0 0 0.5rem;
+	color: var(--color-accent);
+	font-size: 0.8rem;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.hero .eyebrow,
+.contact-panel .eyebrow {
+	color: #bfdbfe;
+}
+
+.hero h1 {
+	margin: 0;
+	font-size: clamp(2.4rem, 6vw, 4.5rem);
+	line-height: 1.05;
+}
+
+.hero-text {
+	max-width: 650px;
+	margin: 1.25rem 0 0;
+	color: #e0e7ff;
+	font-size: clamp(1.05rem, 2vw, 1.3rem);
+}
+
+.hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 2rem;
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0.7rem 1.1rem;
+	border: 2px solid var(--color-accent);
+	border-radius: 0.5rem;
+	background: var(--color-accent);
+	color: #ffffff;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.button:hover {
+	border-color: var(--color-accent-dark);
+	background: var(--color-accent-dark);
+	color: #ffffff;
+}
+
+.button-secondary {
+	border-color: #ffffff;
+	background: transparent;
+	color: #ffffff;
+}
+
+.button-secondary:hover {
+	background: #ffffff;
+	color: var(--color-accent-dark);
+}
+
+.section {
+	padding: clamp(3rem, 7vw, 5rem) 0;
+}
+
+.section-muted {
+	background: #eef2ff;
+}
+
+.section-heading {
+	max-width: 700px;
+	margin-bottom: 2rem;
+}
+
+.section-heading h2,
+.contact-panel h2 {
+	margin: 0;
+	font-size: clamp(1.8rem, 4vw, 2.6rem);
+	line-height: 1.2;
+}
+
+.feature-grid,
+.post-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.25rem;
+}
+
+.feature-card,
+.post-card,
+.contact-panel,
+.empty-state {
+	border: 1px solid var(--color-border);
+	border-radius: 0.85rem;
+	background: var(--color-surface);
+}
+
+.feature-card,
+.post-card {
+	padding: 1.5rem;
+}
+
+.feature-card h3,
+.post-card .entry-title {
+	margin-top: 0;
+}
+
+.feature-card p:last-child,
+.post-card p:last-child {
+	margin-bottom: 0;
+}
+
+.post-thumbnail {
+	display: block;
+	margin-bottom: 1rem;
+}
+
+.post-thumbnail img {
+	border-radius: 0.5rem;
+}
+
+.text-link {
+	font-weight: 700;
+}
+
+.contact-panel {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2rem;
+	padding: clamp(1.5rem, 4vw, 3rem);
+	border: 0;
+	background: var(--color-navy);
+	color: #ffffff;
+}
+
+.contact-panel p {
+	color: #e0e7ff;
+}
+
+.site-main {
+	min-height: 60vh;
+}
+
+.page-header {
+	margin-bottom: 2rem;
+}
+
+.post-list {
+	display: grid;
+	gap: 1.25rem;
+	margin-bottom: 2rem;
+}
+
+.post-list .post-card {
+	padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.entry-title a {
+	color: var(--color-text);
+	text-decoration: none;
+}
+
+.entry-title a:hover {
+	color: var(--color-accent);
+}
+
+.entry-meta {
+	color: var(--color-muted);
+	font-size: 0.9rem;
+}
+
+.entry-content {
+	margin-block: 1rem;
+}
+
+.nav-links {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 2rem;
+}
+
+.empty-state {
+	padding: 2rem;
+}
+
+.site-footer {
+	padding: 2rem 0;
+	background: #172033;
+	color: #e5e7eb;
+}
+
+.footer-inner {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.site-footer p {
+	margin: 0;
+}
+
+@media (max-width: 800px) {
+	.header-inner {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.feature-grid,
+	.post-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 560px) {
+	.feature-grid,
+	.post-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.contact-panel,
+	.footer-inner {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.hero-actions .button {
+		width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
